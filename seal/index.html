@@ -419,10 +419,67 @@ h1,h2,h3{margin:0;font-family:var(--serif);font-weight:800;line-height:1.45;lett
 <section class="contact" id="contact">
   <div class="wrap">
     <h2>統一地方選の前に、公式サイトに認証を。</h2>
-    <p>申請の流れ、必要なもの、スケジュールをお伝えします。まずは、公式サイトのURLと、立候補の予定をお知らせください。</p>
-    <a class="btn" href="https://x.com/soma_takimoto" target="_blank" rel="noopener">Xのメッセージで相談する</a>
+    <p>申請の流れ、必要なもの、スケジュールをお伝えします。公式サイトのURLと立候補の予定を、フォームからお知らせください。</p>
+    <form id="cform" class="cform" novalidate>
+      <fieldset class="needs"><legend>ご用件（複数選択できます）</legend>
+        <label><input type="checkbox" name="needs" value="制作物の見積もり">制作物の見積もり</label>
+        <label><input type="checkbox" name="needs" value="アプリのPoC参加">アプリのPoC参加</label>
+      </fieldset>
+      <div class="row2">
+        <label>お名前<span>必須</span><input name="name" required autocomplete="name"></label>
+        <label>議員名・陣営名<input name="camp"></label>
+      </div>
+      <div class="row2">
+        <label>予定している選挙<select name="elec"><option value="">選択してください</option><option>市議会・町村議会議員選挙</option><option>県議会議員選挙</option><option>市長・町村長選挙</option><option>知事・国政選挙</option><option>未定</option></select></label>
+        <label>選挙の時期<input name="when" placeholder="例：2027年4月"></label>
+      </div>
+      <div class="row2">
+        <label>メールアドレス<span>必須</span><input name="email" type="email" required autocomplete="email"></label>
+        <label>電話番号<input name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>ご相談内容<textarea name="body" rows="5" placeholder="公式サイトのURLや、ご不明な点をご記入ください"></textarea></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <label class="agree"><input type="checkbox" id="agree" required><em style="font-style:normal"><a href="/privacy.html" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:underline">プライバシーポリシー</a>に同意する</em></label>
+      <button class="btn" type="submit">相談を送信する</button>
+      <p class="fmsg" id="fmsg" role="status"></p>
+    </form>
   </div>
 </section>
+<style>
+.cform{margin-top:32px;max-width:720px;display:grid;gap:16px;background:#fff;color:var(--ink);padding:28px;border-radius:20px}
+.cform label,.cform legend{display:grid;gap:6px;font-size:14px;font-weight:700}
+.cform legend{padding:0;margin-bottom:6px}
+.cform fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+.cform fieldset label,.cform .agree{display:flex;align-items:center;gap:8px;font-weight:500}
+.cform span{margin-left:6px;font-size:11px;color:#c0392b}
+.cform input:not([type=checkbox]),.cform select,.cform textarea{font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid #cfd8e6;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cform .btn{margin-top:4px;background:var(--blue);color:#fff;border-color:var(--blue);cursor:pointer;font:inherit;font-weight:700}
+.cform .btn:disabled{opacity:.6}
+.fmsg{margin:0!important;color:var(--ink)!important;font-weight:700}
+@media(max-width:640px){.cform .row2{grid-template-columns:1fr}.cform{padding:20px}}
+</style>
+<script>
+(function(){
+var URL_="https://script.google.com/macros/s/AKfycbz4KayjhDGcGnHZMoHjXzxmI_JmTlLONgyan6nS6SoMGxbByG-ApszGS0R3_skE2JVuPg/exec";
+var f=document.getElementById('cform'),m=document.getElementById('fmsg');
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var fd=new FormData(f);
+  if(!fd.get('name')||!fd.get('email')){m.textContent='お名前とメールアドレスを入力してください。';return}
+  if(!document.getElementById('agree').checked){m.textContent='プライバシーポリシーへの同意が必要です。';return}
+  var p=new URLSearchParams();
+  p.set('needs',fd.getAll('needs').join('、'));
+  ['name','camp','elec','when','email','tel','body','website'].forEach(function(k){p.set(k,fd.get(k)||'')});
+  p.set('sel','公式サイト認証LP');p.set('one','');
+  var b=f.querySelector('button');b.disabled=true;m.textContent='送信中…';
+  fetch(URL_,{method:'POST',mode:'no-cors',body:p}).then(function(){
+    f.reset();m.textContent='送信しました。内容を確認のうえ、ご連絡します。';
+  }).catch(function(){m.textContent='送信できませんでした。時間をおいて再度お試しください。'}).then(function(){b.disabled=false});
+});
+})();
+</script>
 </main>
 
 <style>
