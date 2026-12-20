@@ -489,7 +489,7 @@ $("form").addEventListener("submit",e=>{
   const needs=[...f.querySelectorAll("input[name=need]:checked")].map(x=>x.value).join("・")||"（未選択）";
   const body=`ご用件：${needs}\nお名前：${f.name.value}\n議員名・陣営名：${f.camp.value}\n予定している選挙：${f.elec.value}\n選挙の時期：${f.when.value}\nメール：${f.email.value}\n電話：${f.tel.value}\nシミュレーターで選択中：${$("selNames").textContent}\n概算（初期・税込）：${$("one").textContent}円〜／月額：${$("mon").textContent}円〜\n\nご相談内容：\n${f.body.value}`;
   try{if(typeof window.gtag==="function")gtag("event","consult_submit",{needs})}catch(_){}
-  const ENDPOINT="";// Apps ScriptのウェブアプリURLを入れると、スプレッドシート記録とSlack通知に切り替わる
+  const ENDPOINT="https://script.google.com/macros/s/AKfycbz4KayjhDGcGnHZMoHjXzxmI_JmTlLONgyan6nS6SoMGxbByG-ApszGS0R3_skE2JVuPg/exec";// Apps ScriptのウェブアプリURLを入れると、スプレッドシート記録とSlack通知に切り替わる
   if(ENDPOINT){
     const btn=f.querySelector("button[type=submit]");btn.disabled=true;
     const fd=new URLSearchParams({needs,name:f.name.value,camp:f.camp.value,elec:f.elec.value,when:f.when.value,email:f.email.value,tel:f.tel.value,sel:$("selNames").textContent,one:$("one").textContent,mon:$("mon").textContent,body:f.body.value,website:f.website?f.website.value:""});
