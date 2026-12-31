@@ -1,24 +1,85 @@
 /* ろかぽり 新年仕様（2027年）
-   - 上部の「謹賀新年」バー、必勝だるまの「賀正」はんこと梅、ヒーローの淡い初日の出の光
+   - 上部の紅白の「謹賀新年」バー、ヒーローの「謹賀新年／令和九年 元旦」と初日の出・富士・紅白だるまの絵、金の星のきらめき、下の青海波
+   - ヒーローのすぐ下に「新春のごあいさつ」（4/11・4/25までの日数と、料金・割引・実績への案内）
+   - 各セクションの見出しラベルの印を梅の花に、フッターの上に青海波
    - 2027年1月15日 23:59（日本時間）を過ぎると自動で出なくなります（index.html の小さなスクリプトで <html> に .ny を付けている間だけ表示）
    - 期間外でも ?ny=1 を付けると確認できます。片付けるときは、このファイルと index.html の「ny-」の部分を消してください
-   色：紺 #10294A（バーの地）、金 #F2C86B（謹賀新年・残り日数）、朱 #D23B3B（はんこ）、梅 #E05A6F と #EF8A9A、花芯 #F2C14E
-   バーの×で閉じると、その端末では2027年のあいだ出なくなります（localStorage を使用）
-   ヒーローの右上には淡い金色の光（初日の出）を重ねています。だるまの絵の飾りは index.html の <g class="ny-deco"> です
+   色：紅 #B3202A、金 #C9A24B、生成り #FFFBF4、だるまの青はサイトの青
 */
-.ny-bar,.ny-deco{display:none}
-html.ny .ny-bar{display:block}
-html.ny .ny-deco{display:inline}
-.ny-bar{background:#10294A;color:#fff;font-size:14px;line-height:1.6}
+.ny-bar,.ny-kicker,.ny-pic,.ny-sky,.ny-greet{display:none}
+html.ny .ny-bar,html.ny .ny-greet{display:block}
+html.ny .ny-kicker{display:flex}
+html.ny .hero .ny-pic{display:block}
+html.ny .hero .pic:not(.ny-pic){display:none}
+html.ny .ny-sky{display:block}
+
+/* 上部のバー */
+.ny-bar{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2220%22 viewBox=%220 0 40 20%22%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%2220%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%2215%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%2210%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%225%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%2220%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%2215%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%2210%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%225%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2210%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%225%22 fill=%22none%22 stroke=%22rgba(255,255,255,.16)%22 stroke-width=%221.4%22/%3E%3C/svg%3E") 0 0/40px 20px,#B3202A;color:#fff;font-size:14px;line-height:1.6}
 .ny-bar .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;min-height:52px;padding-block:8px}
-.ny-seal{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#D23B3B;color:#fff;font-weight:900;font-size:16px;line-height:1}
-.ny-msg{margin:0;flex:1 1 300px;color:rgba(255,255,255,.92)}
-.ny-msg b{color:#F2C86B;font-weight:900;letter-spacing:.12em;margin-right:12px}
-.ny-cd{flex:none;display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(242,200,107,.6);border-radius:999px;padding:3px 16px;min-height:36px}
-.ny-cd b{color:#F2C86B;font-size:18px}
-.ny-cd .ny-go{margin-left:6px;padding-left:10px;border-left:1px solid rgba(255,255,255,.3);font-weight:500;font-size:13px;color:rgba(255,255,255,.85)}
-.ny-cd:hover{background:rgba(255,255,255,.1)}
-.ny-x{flex:none;width:36px;height:36px;border:0;background:none;color:rgba(255,255,255,.7);font-size:20px;line-height:1;cursor:pointer;border-radius:8px}
-.ny-x:hover{color:#fff;background:rgba(255,255,255,.12)}
-html.ny .hero{background:radial-gradient(circle at 82% 34%,#FFF2D2 0,rgba(255,242,210,0) 42%),linear-gradient(180deg,#EEF6FD 0%,#FFFFFF 100%)}
+.ny-seal{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#fff;color:#B3202A;font-family:"Shippori Mincho B1","Noto Serif JP","Noto Serif CJK JP","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:800;font-size:17px;line-height:1}
+.ny-msg{margin:0;flex:1 1 300px;color:#fff}
+.ny-msg b{font-family:"Shippori Mincho B1","Noto Serif JP","Noto Serif CJK JP","Yu Mincho","Hiragino Mincho ProN",serif;color:#FFE3A3;font-weight:800;font-size:16px;letter-spacing:.14em;margin-right:12px}
+.ny-cd{flex:none;display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,227,163,.75);border-radius:999px;padding:3px 16px;min-height:36px;background:rgba(0,0,0,.08)}
+.ny-cd b{color:#FFE3A3;font-size:18px}
+.ny-cd .ny-go{margin-left:6px;padding-left:10px;border-left:1px solid rgba(255,255,255,.35);font-weight:500;font-size:13px}
+.ny-cd:hover{background:rgba(0,0,0,.16)}
+.ny-x{flex:none;width:36px;height:36px;border:0;background:none;color:rgba(255,255,255,.8);font-size:20px;line-height:1;cursor:pointer;border-radius:8px}
+.ny-x:hover{color:#fff;background:rgba(255,255,255,.14)}
+
+/* ヒーロー */
+html.ny .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 32%,#FFEFD2 0,rgba(255,239,210,0) 46%),linear-gradient(180deg,#FFFBF4 0%,#FFFFFF 100%)}
+html.ny .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2220%22 viewBox=%220 0 40 20%22%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%2220%22 fill=%22%23fff%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%2215%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%2210%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%225%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%2220%22 fill=%22%23fff%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%2215%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%2210%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%225%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%23fff%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2210%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%225%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3C/svg%3E") 0 100%/48px 24px repeat-x;opacity:.9;pointer-events:none}
+html.ny .hero .wrap{position:relative;z-index:1}
+.ny-kicker{align-items:flex-end;flex-wrap:wrap;gap:6px 18px;margin:0 0 22px}
+.ny-kg{margin:0;font-family:"Shippori Mincho B1","Noto Serif JP","Noto Serif CJK JP","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:800;font-size:clamp(32px,3.8vw,46px);line-height:1.1;letter-spacing:.16em;color:#B3202A}
+.ny-kd{margin:0 0 5px;font-family:"Shippori Mincho B1","Noto Serif JP","Noto Serif CJK JP","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;font-size:15px;letter-spacing:.24em;color:#8A6A2F;padding-left:16px;border-left:2px solid #C9A24B}
+html.ny .hero .tag{box-shadow:0 0 0 1px #EAD9B5}
+html.ny .hero .facts li:nth-child(2) b{color:#B3202A}
+.ny-pic{filter:drop-shadow(0 14px 28px rgba(150,95,20,.14))}
+@media(max-width:860px){html.ny .hero .ny-pic{max-width:240px}.ny-kg{font-size:30px}.ny-kd{font-size:13px}}
+
+/* 金の星のきらめき */
+.ny-sky{position:absolute;inset:0;pointer-events:none;z-index:0}
+.ny-sky i{position:absolute;width:var(--s,12px);height:var(--s,12px);background:#E8C77A;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:.0;animation:nyTw 4.8s ease-in-out infinite;animation-delay:var(--d,0s)}
+.ny-sky i:nth-child(1){left:6%;top:12%;--s:14px;--d:.2s}
+.ny-sky i:nth-child(2){left:46%;top:8%;--s:10px;--d:1.4s}
+.ny-sky i:nth-child(3){left:58%;top:30%;--s:12px;--d:2.6s}
+.ny-sky i:nth-child(4){left:93%;top:16%;--s:16px;--d:.8s}
+.ny-sky i:nth-child(5){left:88%;top:70%;--s:11px;--d:3.2s}
+.ny-sky i:nth-child(6){left:54%;top:78%;--s:9px;--d:2s}
+.ny-sky i:nth-child(7){left:3%;top:64%;--s:10px;--d:3.8s}
+.ny-sky i:nth-child(8){left:70%;top:6%;--s:8px;--d:1s}
+@media(max-width:860px){.ny-sky i:nth-child(3),.ny-sky i:nth-child(6){display:none}}
+@keyframes nyTw{0%,100%{opacity:0;transform:scale(.5) rotate(0)}45%{opacity:.95;transform:scale(1) rotate(20deg)}60%{opacity:.8}}
+.ny-pic .ny-sun{animation:nyRise 1.8s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes nyRise{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.ny-sky i{animation:none;opacity:.6}.ny-pic .ny-sun{animation:none}}
+
+/* 新春のごあいさつ */
+.ny-greet{padding:40px 0 64px;background:#fff}
+.ny-gcard{position:relative;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px 48px;padding:44px 46px 36px;border-radius:20px;background:#FFFBF4;border:1px solid #EAD9B5;box-shadow:0 12px 32px rgba(140,100,30,.08);overflow:hidden}
+.ny-gcard::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(#B3202A,#B3202A) 0 0/100% 4px no-repeat,linear-gradient(#C9A24B,#C9A24B) 0 6px/100% 2px no-repeat}
+.ny-glabel{margin:0;display:flex;align-items:center;gap:10px;font-family:"Shippori Mincho B1","Noto Serif JP","Noto Serif CJK JP","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:800;font-size:15px;letter-spacing:.24em;color:#B3202A}
+.ny-glabel::before{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212.00%22 cy=%226.80%22 r=%224.6%22 fill=%22%23D9475A%22/%3E%3Ccircle cx=%2216.95%22 cy=%2210.39%22 r=%224.6%22 fill=%22%23D9475A%22/%3E%3Ccircle cx=%2215.06%22 cy=%2216.21%22 r=%224.6%22 fill=%22%23D9475A%22/%3E%3Ccircle cx=%228.94%22 cy=%2216.21%22 r=%224.6%22 fill=%22%23D9475A%22/%3E%3Ccircle cx=%227.05%22 cy=%2210.39%22 r=%224.6%22 fill=%22%23D9475A%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.4%22 fill=%22%23F2C14E%22/%3E%3C/svg%3E") center/contain no-repeat}
+.ny-gh{margin:10px 0 14px;font-size:clamp(22px,2.6vw,30px);line-height:1.5;color:var(--ink)}
+.ny-gtxt p:not(.ny-glabel){margin:0;line-height:1.95;color:var(--text)}
+.ny-gtxt .ny-gsign{margin-top:16px;font-family:"Shippori Mincho B1","Noto Serif JP","Noto Serif CJK JP","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;font-size:14px;letter-spacing:.12em;color:#8A6A2F}
+.ny-gdates{display:grid;gap:12px;align-content:center}
+.ny-gdates>div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 16px;background:#fff;border:1px solid #EAD9B5;border-radius:14px;padding:16px 20px}
+.ny-gdates .k{grid-row:1/3;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#FBEBEC;color:#B3202A;font-weight:700;font-size:13px}
+.ny-gdates b{font-size:30px;font-weight:900;color:var(--ink);line-height:1.2;letter-spacing:.02em}
+.ny-gdates b em{font-style:normal;font-size:14px;font-weight:700;color:#B3202A;margin-left:10px;letter-spacing:0}
+.ny-gdates b em span{font-size:22px}
+.ny-gdates small{font-size:12px;color:var(--sub)}
+.ny-glinks{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:6px}
+.ny-glinks a{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;line-height:1.55}
+.ny-glinks a::after{content:"→";margin-left:auto;color:#B3202A;font-weight:700}
+.ny-glinks a:hover{border-color:#C9A24B;background:#FFFDF8}
+.ny-glinks i{flex:none;font-style:normal;font-size:12px;color:#B3202A;background:#FBEBEC;border-radius:999px;padding:2px 10px}
+@media(max-width:900px){.ny-gcard{grid-template-columns:1fr;padding:34px 22px 24px}.ny-glinks{grid-template-columns:1fr}}
+
+/* ページ全体の小さな季節感 */
+html.ny .label::before{width:15px;height:15px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212.00%22 cy=%226.80%22 r=%224.6%22 fill=%22%23D9475A%22/%3E%3Ccircle cx=%2216.95%22 cy=%2210.39%22 r=%224.6%22 fill=%22%23D9475A%22/%3E%3Ccircle cx=%2215.06%22 cy=%2216.21%22 r=%224.6%22 fill=%22%23D9475A%22/%3E%3Ccircle cx=%228.94%22 cy=%2216.21%22 r=%224.6%22 fill=%22%23D9475A%22/%3E%3Ccircle cx=%227.05%22 cy=%2210.39%22 r=%224.6%22 fill=%22%23D9475A%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.4%22 fill=%22%23F2C14E%22/%3E%3C/svg%3E") center/contain no-repeat}
+html.ny .sec.g .label::before{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212.00%22 cy=%226.80%22 r=%224.6%22 fill=%22%23FFFFFF%22/%3E%3Ccircle cx=%2216.95%22 cy=%2210.39%22 r=%224.6%22 fill=%22%23FFFFFF%22/%3E%3Ccircle cx=%2215.06%22 cy=%2216.21%22 r=%224.6%22 fill=%22%23FFFFFF%22/%3E%3Ccircle cx=%228.94%22 cy=%2216.21%22 r=%224.6%22 fill=%22%23FFFFFF%22/%3E%3Ccircle cx=%227.05%22 cy=%2210.39%22 r=%224.6%22 fill=%22%23FFFFFF%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.4%22 fill=%22%23F2C14E%22/%3E%3C/svg%3E") center/contain no-repeat}
+html.ny .gf{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2220%22 viewBox=%220 0 40 20%22%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%2220%22 fill=%22%23fff%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%2215%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%2210%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%2210%22 r=%225%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%2220%22 fill=%22%23fff%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%2215%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%2210%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2240%22 cy=%2210%22 r=%225%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%23fff%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2210%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%225%22 fill=%22none%22 stroke=%22%23CFE2F5%22 stroke-width=%221.4%22/%3E%3C/svg%3E") 0 0/48px 24px repeat-x,var(--b50);padding-top:72px}
 @media(max-width:700px){.ny-bar{font-size:13px}.ny-bar .wrap{gap:8px 12px}.ny-msg{flex:1 1 0;min-width:0}.ny-msg b{display:block;margin:0}.ny-x{order:3}.ny-cd{order:4;width:100%;justify-content:center}}
