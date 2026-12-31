@@ -30,6 +30,17 @@
 </head>
 <body>
 
+<link rel="stylesheet" href="assets/newyear.css">
+<script>(function(){try{if(new Date()<=new Date("2027-01-15T23:59:59+09:00")||/[?&]ny=1/.test(location.search))document.documentElement.classList.add("ny")}catch(e){}})()</script>
+<div class="ny-bar" id="nyBar" role="region" aria-label="新年のごあいさつ">
+  <div class="wrap">
+    <span class="ny-seal" aria-hidden="true">賀</span>
+    <p class="ny-msg"><b>謹賀新年</b>本年もよろしくお願いいたします。</p>
+    <a class="ny-cd" href="#entry">統一地方選まで あと<b id="nyDays">–</b>日<span class="ny-go">ご相談はこちら →</span></a>
+    <button class="ny-x" type="button" id="nyX" aria-label="新年のごあいさつを閉じる">×</button>
+  </div>
+</div>
+<script>(function(){var t=new Date(),d=Math.ceil((new Date(2027,3,11)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),e=document.getElementById("nyDays"),b=document.getElementById("nyBar"),x=document.getElementById("nyX");if(e)e.textContent=d>0?d:0;try{if(localStorage.getItem("nyBarClosed")==="2027")b.style.display="none"}catch(_){}if(x)x.onclick=function(){b.style.display="none";try{localStorage.setItem("nyBarClosed","2027")}catch(_){}}})()</script>
 <header class="gh"><div class="wrap">
   <a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
   <nav class="gnav" aria-label="サイトメニュー">
@@ -80,7 +91,7 @@
       <circle cx="230" cy="172" r="17" fill="none" stroke="#0B0E14" stroke-width="4"/>
       <path d="M170 208q30 16 60 0" stroke="#0B0E14" stroke-width="6" fill="none" stroke-linecap="round"/>
       <rect x="146" y="262" width="108" height="56" rx="14" fill="#fff"/>
-      <text x="200" y="302" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="36" font-weight="700" fill="#2068B0">必勝</text>
+      <text x="200" y="302" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="36" font-weight="700" fill="#2068B0">必勝</text><g class="ny-deco"><g transform="translate(30 36)"><rect width="64" height="64" rx="10" fill="#D23B3B"/><text x="32" y="29" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="24" font-weight="900" fill="#fff">賀</text><text x="32" y="55" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="24" font-weight="900" fill="#fff">正</text></g><circle cx="334.0" cy="115.0" r="10" fill="#E05A6F"/><circle cx="344.5" cy="122.6" r="10" fill="#E05A6F"/><circle cx="340.5" cy="134.9" r="10" fill="#E05A6F"/><circle cx="327.5" cy="134.9" r="10" fill="#E05A6F"/><circle cx="323.5" cy="122.6" r="10" fill="#E05A6F"/><circle cx="334" cy="126" r="4.5" fill="#F2C14E"/><circle cx="52.0" cy="159.0" r="8.5" fill="#EF8A9A"/><circle cx="60.6" cy="165.2" r="8.5" fill="#EF8A9A"/><circle cx="57.3" cy="175.3" r="8.5" fill="#EF8A9A"/><circle cx="46.7" cy="175.3" r="8.5" fill="#EF8A9A"/><circle cx="43.4" cy="165.2" r="8.5" fill="#EF8A9A"/><circle cx="52" cy="168" r="3.8" fill="#F2C14E"/><circle cx="348.0" cy="283.0" r="6.5" fill="#E05A6F"/><circle cx="354.7" cy="287.8" r="6.5" fill="#E05A6F"/><circle cx="352.1" cy="295.7" r="6.5" fill="#E05A6F"/><circle cx="343.9" cy="295.7" r="6.5" fill="#E05A6F"/><circle cx="341.3" cy="287.8" r="6.5" fill="#E05A6F"/><circle cx="348" cy="290" r="3" fill="#F2C14E"/></g>
     </svg>
   </div>
 </section>
