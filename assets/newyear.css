@@ -1,0 +1,24 @@
+/* ろかぽり 新年仕様（2027年）
+   - 上部の「謹賀新年」バー、必勝だるまの「賀正」はんこと梅、ヒーローの淡い初日の出の光
+   - 2027年1月15日 23:59（日本時間）を過ぎると自動で出なくなります（index.html の小さなスクリプトで <html> に .ny を付けている間だけ表示）
+   - 期間外でも ?ny=1 を付けると確認できます。片付けるときは、このファイルと index.html の「ny-」の部分を消してください
+   色：紺 #10294A（バーの地）、金 #F2C86B（謹賀新年・残り日数）、朱 #D23B3B（はんこ）、梅 #E05A6F と #EF8A9A、花芯 #F2C14E
+   バーの×で閉じると、その端末では2027年のあいだ出なくなります（localStorage を使用）
+   ヒーローの右上には淡い金色の光（初日の出）を重ねています。だるまの絵の飾りは index.html の <g class="ny-deco"> です
+*/
+.ny-bar,.ny-deco{display:none}
+html.ny .ny-bar{display:block}
+html.ny .ny-deco{display:inline}
+.ny-bar{background:#10294A;color:#fff;font-size:14px;line-height:1.6}
+.ny-bar .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;min-height:52px;padding-block:8px}
+.ny-seal{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#D23B3B;color:#fff;font-weight:900;font-size:16px;line-height:1}
+.ny-msg{margin:0;flex:1 1 300px;color:rgba(255,255,255,.92)}
+.ny-msg b{color:#F2C86B;font-weight:900;letter-spacing:.12em;margin-right:12px}
+.ny-cd{flex:none;display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(242,200,107,.6);border-radius:999px;padding:3px 16px;min-height:36px}
+.ny-cd b{color:#F2C86B;font-size:18px}
+.ny-cd .ny-go{margin-left:6px;padding-left:10px;border-left:1px solid rgba(255,255,255,.3);font-weight:500;font-size:13px;color:rgba(255,255,255,.85)}
+.ny-cd:hover{background:rgba(255,255,255,.1)}
+.ny-x{flex:none;width:36px;height:36px;border:0;background:none;color:rgba(255,255,255,.7);font-size:20px;line-height:1;cursor:pointer;border-radius:8px}
+.ny-x:hover{color:#fff;background:rgba(255,255,255,.12)}
+html.ny .hero{background:radial-gradient(circle at 82% 34%,#FFF2D2 0,rgba(255,242,210,0) 42%),linear-gradient(180deg,#EEF6FD 0%,#FFFFFF 100%)}
+@media(max-width:700px){.ny-bar{font-size:13px}.ny-bar .wrap{gap:8px 12px}.ny-msg{flex:1 1 0;min-width:0}.ny-msg b{display:block;margin:0}.ny-x{order:3}.ny-cd{order:4;width:100%;justify-content:center}}
