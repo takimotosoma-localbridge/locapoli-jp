@@ -30,7 +30,8 @@
 </head>
 <body>
 
-<link rel="stylesheet" href="assets/newyear.css">
+<link rel="stylesheet" href="assets/newyear.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&display=swap&text=%20BLacdegilor%E3%80%80%E3%81%82%E3%81%84%E3%81%8B%E3%81%94%E3%81%95%E3%81%A4%E3%81%AE%E3%81%BD%E3%82%8A%E3%82%8D%E4%B9%9D%E4%BB%A4%E4%BC%9A%E5%85%83%E5%90%88%E5%90%8C%E5%92%8C%E5%B9%B4%E6%96%B0%E6%97%A6%E6%98%A5%E7%A4%BE%E8%AC%B9%E8%B3%80%EF%BC%88%EF%BC%89">
 <script>(function(){try{if(new Date()<=new Date("2027-01-15T23:59:59+09:00")||/[?&]ny=1/.test(location.search))document.documentElement.classList.add("ny")}catch(e){}})()</script>
 <div class="ny-bar" id="nyBar" role="region" aria-label="新年のごあいさつ">
   <div class="wrap">
@@ -40,7 +41,7 @@
     <button class="ny-x" type="button" id="nyX" aria-label="新年のごあいさつを閉じる">×</button>
   </div>
 </div>
-<script>(function(){var t=new Date(),d=Math.ceil((new Date(2027,3,11)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),e=document.getElementById("nyDays"),b=document.getElementById("nyBar"),x=document.getElementById("nyX");if(e)e.textContent=d>0?d:0;try{if(localStorage.getItem("nyBarClosed")==="2027")b.style.display="none"}catch(_){}if(x)x.onclick=function(){b.style.display="none";try{localStorage.setItem("nyBarClosed","2027")}catch(_){}}})()</script>
+<script>(function(){function dd(s){var p=s.split("-"),t=new Date(),d=Math.ceil((new Date(+p[0],p[1]-1,+p[2])-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);return d>0?d:0}var e=document.getElementById("nyDays"),b=document.getElementById("nyBar"),x=document.getElementById("nyX");if(e)e.textContent=dd("2027-04-11");try{if(localStorage.getItem("nyBarClosed")==="2027")b.style.display="none"}catch(_){}if(x)x.onclick=function(){b.style.display="none";try{localStorage.setItem("nyBarClosed","2027")}catch(_){}};function fill(){var a=document.querySelectorAll("[data-nyd]");for(var i=0;i<a.length;i++)a[i].textContent=dd(a[i].getAttribute("data-nyd"))}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fill);else fill()})()</script>
 <header class="gh"><div class="wrap">
   <a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
   <nav class="gnav" aria-label="サイトメニュー">
@@ -66,8 +67,10 @@
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:24px;padding-block:40px 72px}.hero .pic{max-width:170px;justify-self:start;order:-1}}
 </style>
 <section class="hero">
+  <div class="ny-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div>
+      <div class="ny-kicker"><p class="ny-kg">謹賀新年</p><p class="ny-kd">令和九年 元旦</p></div>
       <span class="tag">超党派の政治広報・選挙DXパートナー</span>
       <h1>地方選挙の広報制作、<br><span class="nw"><span class="hl">まるごと</span>お任せください。</span></h1>
       <p class="lead">選挙ポスター・証紙ビラ・リーフレットなどの印刷物、LP・ホームページ、プロフィール撮影、ショート動画から選挙PVまで。契約・請求は合同会社Local Bridgeが一元管理し、候補者の想いと政策を有権者に届く形にして納品します。</p>
@@ -91,8 +94,9 @@
       <circle cx="230" cy="172" r="17" fill="none" stroke="#0B0E14" stroke-width="4"/>
       <path d="M170 208q30 16 60 0" stroke="#0B0E14" stroke-width="6" fill="none" stroke-linecap="round"/>
       <rect x="146" y="262" width="108" height="56" rx="14" fill="#fff"/>
-      <text x="200" y="302" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="36" font-weight="700" fill="#2068B0">必勝</text><g class="ny-deco"><g transform="translate(30 36)"><rect width="64" height="64" rx="10" fill="#D23B3B"/><text x="32" y="29" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="24" font-weight="900" fill="#fff">賀</text><text x="32" y="55" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="24" font-weight="900" fill="#fff">正</text></g><circle cx="334.0" cy="115.0" r="10" fill="#E05A6F"/><circle cx="344.5" cy="122.6" r="10" fill="#E05A6F"/><circle cx="340.5" cy="134.9" r="10" fill="#E05A6F"/><circle cx="327.5" cy="134.9" r="10" fill="#E05A6F"/><circle cx="323.5" cy="122.6" r="10" fill="#E05A6F"/><circle cx="334" cy="126" r="4.5" fill="#F2C14E"/><circle cx="52.0" cy="159.0" r="8.5" fill="#EF8A9A"/><circle cx="60.6" cy="165.2" r="8.5" fill="#EF8A9A"/><circle cx="57.3" cy="175.3" r="8.5" fill="#EF8A9A"/><circle cx="46.7" cy="175.3" r="8.5" fill="#EF8A9A"/><circle cx="43.4" cy="165.2" r="8.5" fill="#EF8A9A"/><circle cx="52" cy="168" r="3.8" fill="#F2C14E"/><circle cx="348.0" cy="283.0" r="6.5" fill="#E05A6F"/><circle cx="354.7" cy="287.8" r="6.5" fill="#E05A6F"/><circle cx="352.1" cy="295.7" r="6.5" fill="#E05A6F"/><circle cx="343.9" cy="295.7" r="6.5" fill="#E05A6F"/><circle cx="341.3" cy="287.8" r="6.5" fill="#E05A6F"/><circle cx="348" cy="290" r="3" fill="#F2C14E"/></g>
+      <text x="200" y="302" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="36" font-weight="700" fill="#2068B0">必勝</text>
     </svg>
+    <svg class="pic ny-pic" viewBox="0 0 400 400" role="img" aria-label="初日の出と富士山、紅白の必勝だるま"><defs><clipPath id="nyClip"><circle cx="200" cy="200" r="188"/></clipPath><linearGradient id="nySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8EB"/><stop offset="1" stop-color="#FFE2B8"/></linearGradient><radialGradient id="nySun" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#F98A5A"/><stop offset=".7" stop-color="#E1412F"/><stop offset="1" stop-color="#C92E27"/></radialGradient><linearGradient id="nyBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3088C8"/><stop offset="1" stop-color="#185A99"/></linearGradient><linearGradient id="nyRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EF5B46"/><stop offset="1" stop-color="#B8221E"/></linearGradient><linearGradient id="nyFuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C8BCB"/><stop offset="1" stop-color="#7FB2E0"/></linearGradient><g id="nyW"><circle r="20" fill="#2068B0"/><circle r="15.5" fill="#fff"/><circle r="11" fill="#3088C8"/><circle r="6.5" fill="#fff"/></g><g id="nyR"><use href="#nyW" x="-40"/><use href="#nyW"/><use href="#nyW" x="40"/><use href="#nyW" x="80"/><use href="#nyW" x="120"/><use href="#nyW" x="160"/><use href="#nyW" x="200"/><use href="#nyW" x="240"/><use href="#nyW" x="280"/><use href="#nyW" x="320"/><use href="#nyW" x="360"/><use href="#nyW" x="400"/><use href="#nyW" x="440"/></g><g id="nyDf"><ellipse cx="200" cy="176" rx="78" ry="66" fill="#fff"/><path d="M146 140q22-18 44-4M210 136q22-14 44 4" stroke="#0B0E14" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="170" cy="172" r="19" fill="#0B0E14"/><circle cx="176" cy="166" r="5" fill="#fff"/><circle cx="230" cy="172" r="17" fill="none" stroke="#0B0E14" stroke-width="4"/><path d="M170 208q30 16 60 0" stroke="#0B0E14" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="146" y="262" width="108" height="56" rx="14" fill="#fff"/></g><path id="nyS" d="M0-10L2.6-2.6 10 0 2.6 2.6 0 10-2.6 2.6-10 0-2.6-2.6Z"/></defs><g clip-path="url(#nyClip)"><rect width="400" height="400" fill="url(#nySky)"/><g class="ny-sun"><circle cx="268" cy="150" r="104" fill="#F59A70" opacity=".18"/><circle cx="268" cy="150" r="72" fill="url(#nySun)"/></g><path d="M-20 330L112 178Q132 160 152 178L300 330Z" fill="url(#nyFuji)"/><path d="M112 178Q132 160 152 178L168 196L156 192L146 205L133 192L121 205L111 192L96 196Z" fill="#fff"/><rect x="24" y="232" width="126" height="16" rx="8" fill="#FFF4DE" stroke="#E6C57F" stroke-width="1.5"/><rect x="276" y="210" width="96" height="13" rx="6.5" fill="#FFF4DE" stroke="#E6C57F" stroke-width="1.5"/><rect x="14" y="268" width="62" height="11" rx="5.5" fill="#FFF4DE" stroke="#E6C57F" stroke-width="1.5"/><use href="#nyR" y="318"/><use href="#nyR" x="20" y="330"/><use href="#nyR" y="342"/><use href="#nyR" x="20" y="354"/><use href="#nyR" y="366"/><use href="#nyR" x="20" y="378"/><path d="M10 154C38 142 62 120 84 103S114 80 134 70" stroke="#5B3A29" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M84 103C86 91 92 83 101 77M56 126C50 116 50 106 54 97" stroke="#5B3A29" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="114.0" cy="71.8" r="7.4" fill="#E35168"/><circle cx="121.8" cy="77.5" r="7.4" fill="#E35168"/><circle cx="118.8" cy="86.6" r="7.4" fill="#E35168"/><circle cx="109.2" cy="86.6" r="7.4" fill="#E35168"/><circle cx="106.2" cy="77.5" r="7.4" fill="#E35168"/><circle cx="114" cy="80" r="3.1" fill="#F5C94F"/><circle cx="76.0" cy="97.0" r="6.3" fill="#F6A3B1"/><circle cx="82.7" cy="101.8" r="6.3" fill="#F6A3B1"/><circle cx="80.1" cy="109.7" r="6.3" fill="#F6A3B1"/><circle cx="71.9" cy="109.7" r="6.3" fill="#F6A3B1"/><circle cx="69.3" cy="101.8" r="6.3" fill="#F6A3B1"/><circle cx="76" cy="104" r="2.6" fill="#F5C94F"/><circle cx="52.0" cy="122.4" r="5" fill="#E35168"/><circle cx="57.3" cy="126.3" r="5" fill="#E35168"/><circle cx="55.3" cy="132.5" r="5" fill="#E35168"/><circle cx="48.7" cy="132.5" r="5" fill="#E35168"/><circle cx="46.7" cy="126.3" r="5" fill="#E35168"/><circle cx="52" cy="128" r="2.1" fill="#F5C94F"/><circle cx="101.0" cy="69.8" r="3.8" fill="#F6A3B1"/><circle cx="105.0" cy="72.7" r="3.8" fill="#F6A3B1"/><circle cx="103.5" cy="77.4" r="3.8" fill="#F6A3B1"/><circle cx="98.5" cy="77.4" r="3.8" fill="#F6A3B1"/><circle cx="97.0" cy="72.7" r="3.8" fill="#F6A3B1"/><circle cx="101" cy="74" r="1.6" fill="#F5C94F"/><circle cx="134" cy="70" r="3.6" fill="#E35168"/><circle cx="55" cy="96" r="3.2" fill="#F6A3B1"/><circle cx="92" cy="96" r="2.8" fill="#E35168"/><g transform="translate(36 226) scale(0.4)"><path d="M200 52c-74 0-122 62-122 146 0 84 54 150 122 150s122-66 122-150c0-84-48-146-122-146z" fill="url(#nyRed)"/><use href="#nyDf"/><text x="200" y="302" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="36" font-weight="700" fill="#C4261F">賀正</text></g><g transform="translate(118 168) scale(0.58)"><path d="M200 52c-74 0-122 62-122 146 0 84 54 150 122 150s122-66 122-150c0-84-48-146-122-146z" fill="url(#nyBlue)"/><use href="#nyDf"/><text x="200" y="302" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="36" font-weight="700" fill="#2068B0">必勝</text></g></g><circle cx="200" cy="200" r="191" fill="none" stroke="#D9B15E" stroke-width="3"/><use href="#nyS" transform="translate(344 58) scale(1.3)" fill="#E8C77A"/><use href="#nyS" transform="translate(368 128) scale(0.8)" fill="#E8C77A"/><use href="#nyS" transform="translate(30 300) scale(0.9)" fill="#E8C77A"/><use href="#nyS" transform="translate(352 330) scale(1.0)" fill="#E8C77A"/><use href="#nyS" transform="translate(186 40) scale(0.7)" fill="#E8C77A"/></svg>
   </div>
 </section>
 
@@ -112,6 +116,28 @@
 @media(max-width:900px){.mn{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.mn,.why{grid-template-columns:1fr}.why{gap:28px}}
 </style>
+<section class="ny-greet" aria-label="新春のごあいさつ">
+  <div class="wrap">
+    <div class="ny-gcard">
+      <div class="ny-gtxt">
+        <p class="ny-glabel">新春のごあいさつ</p>
+        <h2 class="ny-gh">2027年は、統一地方選挙の年。</h2>
+        <p>旧年中は格別のご高配を賜り、誠にありがとうございました。4月の統一地方選挙に向けて、候補者の想いと政策が有権者にまっすぐ届くよう、ろかぽりは本年も選挙の現場に寄り添ってまいります。</p>
+        <p class="ny-gsign">令和九年 元旦　ろかぽり（合同会社Local Bridge）</p>
+      </div>
+      <div class="ny-gdates">
+        <div><span class="k">前半</span><b>4.11<em>あと<span data-nyd="2027-04-11">–</span>日</em></b><small>知事・道府県議・政令市の選挙</small></div>
+        <div><span class="k">後半</span><b>4.25<em>あと<span data-nyd="2027-04-25">–</span>日</em></b><small>それ以外の市区町村の選挙</small></div>
+      </div>
+      <nav class="ny-glinks" aria-label="新春のご案内">
+        <a href="#price"><i>料金</i>料金シミュレーターで概算する</a>
+        <a href="#price"><i>割引</i>初挑戦・U30割引（併用可）</a>
+        <a href="#works"><i>実績</i>ホームページ・動画の制作実績</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
 <section class="sec t" id="menu">
   <div class="wrap">
     <p class="label">MENU</p>
